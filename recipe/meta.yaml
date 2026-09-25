@@ -6,7 +6,7 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/vape4d-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/vape4d-{{ version }}.tar.gz
   sha256: a952e9a7cf53cadf4f530609963057f2e6b519f8ad79052af88da4250d67ff84
 
 build:
@@ -15,7 +15,7 @@ build:
     - export CARGO_PROFILE_RELEASE_LTO=fat
     - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
-  number: 1
+  number: 2
   entry_points:
     - vape4d = vape4d.vape4d:standalone
 
